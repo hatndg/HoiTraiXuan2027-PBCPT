@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=2" />
 </head>
 <body>
   <!-- Main mobile-first app shell -->
@@ -103,10 +103,19 @@
           <button type="button" class="filter-chip" data-session="sang-29">Sáng 29/01</button>
         </div>
 
+        <!-- Tài liệu đính kèm (PDF) -->
+        <div class="subcard docs-card">
+          <div class="subcard-head">
+            <h3 class="subcard-title">Tài liệu đính kèm</h3>
+            <span class="mini-pill">PDF</span>
+          </div>
+          <div id="attachedDocsList" class="docs-list"></div>
+        </div>
+
         <div id="scheduleList" class="timeline-list"></div>
 
         <p class="footnote">
-          Nguồn: Chương trình Hoạt động Hội trại Xuân năm 2027 – Trường THPT Phan Bội Châu - Phan Thiết. Khung giờ có thể được BTC điều chỉnh nhẹ theo điều kiện thực tế tại Trung đoàn 812.
+          Nguồn: Chương trình Hoạt động Hội trại Xuân năm 2027 – Trường THPT Phan Bội Châu - Phan Thiết. Khung giờ có thể được BTC điều chỉnh nhẹ theo điều kiện thực tế tại Trung đoàn BB812.
         </p>
       </section>
 
@@ -141,27 +150,28 @@
       <section class="tab-panel" id="panel-so-do" role="tabpanel" data-panel="so-do" hidden>
         <div class="panel-header">
           <div>
-            <h2 class="panel-title">Sơ đồ trại tương tác</h2>
-            <p class="panel-subtitle">Sân vận động 11 người – Trung đoàn 812</p>
+            <h2 class="panel-title">Sơ đồ trại 2027</h2>
+            <p class="panel-subtitle">68 lớp / 10 cụm · Sân vận động Trung đoàn BB812</p>
           </div>
-          <span class="status-badge is-unofficial">Chưa chính thức</span>
+          <span class="status-badge is-official">Bản 2027</span>
         </div>
 
-        <div class="notice-banner">
+        <a class="pdf-cta-bar" href="assets/docs/so-do-hoi-trai-xuan-2027.pdf" target="_blank" rel="noopener noreferrer">
           <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10" />
-            <line x1="12" y1="8" x2="12" y2="12" />
-            <line x1="12" y1="16" x2="12.01" y2="16" />
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="12" y1="18" x2="12" y2="12" />
+            <polyline points="9 15 12 18 15 15" />
           </svg>
-          <span>Sơ đồ tham chiếu (unofficial) theo mặt bằng 2026 — sẽ cập nhật khi có sơ đồ chính thức 2027. Chạm vào ô lớp/khu vực để xem chi tiết.</span>
-        </div>
+          <span>Mở / tải Sơ đồ PDF (khuyên dùng trên iOS để zoom mượt)</span>
+        </a>
 
         <div class="search-box">
           <svg class="icon-sm search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="8" />
             <line x1="21" y1="21" x2="16.65" y2="16.65" />
           </svg>
-          <input type="search" id="mapSearch" placeholder="Tìm nhanh lớp (vd: 12A5) hoặc WC, Hồ bơi..." autocomplete="off" />
+          <input type="search" id="mapSearch" placeholder="Tìm nhanh lớp (vd: 12A5), Cụm 07 hoặc Hồ bơi..." autocomplete="off" />
           <button type="button" class="search-clear" id="mapClear" aria-label="Xóa tìm kiếm" hidden>×</button>
         </div>
 
@@ -171,7 +181,6 @@
           <button type="button" class="filter-chip" data-map-filter="11">Khối 11</button>
           <button type="button" class="filter-chip" data-map-filter="12">Khối 12</button>
           <button type="button" class="filter-chip" data-map-filter="facility">Tiện ích BTC</button>
-          <button type="button" class="filter-chip" data-map-filter="red">Để trống</button>
         </div>
 
         <div class="map-card">
@@ -185,15 +194,12 @@
           </div>
 
           <div class="map-viewport" id="mapViewport">
-            <svg id="campMapSvg" viewBox="0 0 1200 720" role="img" aria-label="Sơ đồ mặt bằng Hội trại Xuân tại Sân vận động Trung đoàn 812"></svg>
+            <svg id="campMapSvg" viewBox="0 0 1200 720" role="img" aria-label="Sơ đồ mặt bằng Hội trại Xuân 2027 – 10 cụm lớp"></svg>
           </div>
 
           <!-- Legend -->
           <div class="map-legend">
-            <span class="legend-item"><i class="swatch sw-purple"></i>Tím: 3 vòm</span>
-            <span class="legend-item"><i class="swatch sw-white"></i>Trắng: 2 vòm</span>
-            <span class="legend-item"><i class="swatch sw-orange"></i>Cam: 1 vòm</span>
-            <span class="legend-item"><i class="swatch sw-red"></i>Đỏ: Để trống</span>
+            <span class="legend-item">68 lớp / 10 cụm liền kề · Mỗi màu đại diện 1 cụm lớp (Cụm 01 – Cụm 10)</span>
           </div>
         </div>
       </section>
@@ -203,25 +209,25 @@
         <div class="panel-header">
           <div>
             <h2 class="panel-title">Thể lệ & Trò chơi</h2>
-            <p class="panel-subtitle">Tiêu chí chấm điểm, Team Building & phân 08 đội</p>
+            <p class="panel-subtitle">Tiêu chí chấm điểm, Team Building & phân 10 cụm lớp</p>
           </div>
           <span class="status-badge is-ref">Tham chiếu 2026</span>
         </div>
 
         <div id="rubricAccordions" class="accordion-list"></div>
 
-        <!-- Tra cứu nhanh 8 đội liên khối -->
+        <!-- Tra cứu nhanh 10 cụm lớp -->
         <div class="subcard">
           <div class="subcard-head">
-            <h3 class="subcard-title">Tra cứu 08 Đội thi liên khối</h3>
-            <span class="mini-pill">Trò chơi lớn & Team Building</span>
+            <h3 class="subcard-title">Tra cứu 10 Cụm lớp</h3>
+            <span class="mini-pill">68 lớp · Bản 2027</span>
           </div>
           <div class="search-box compact">
             <svg class="icon-sm search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="8" />
               <line x1="21" y1="21" x2="16.65" y2="16.65" />
             </svg>
-            <input type="search" id="teamSearch" placeholder="Nhập tên lớp để tìm đội (vd: 12A5)..." autocomplete="off" />
+            <input type="search" id="teamSearch" placeholder="Nhập tên lớp hoặc cụm (vd: 12A5, Cụm 07)..." autocomplete="off" />
           </div>
           <div id="teamsGrid" class="teams-grid"></div>
         </div>

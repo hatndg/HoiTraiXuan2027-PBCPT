@@ -2,9 +2,12 @@
  * DỮ LIỆU TẬP TRUNG — HỘI TRẠI XUÂN 2027
  * Trường THPT Phan Bội Châu – Phan Thiết
  *
- * HƯỚNG DẪN CẬP NHẬT:
- * - Khi BTC có sơ đồ trại, hoặc lịch xe buýt chính thức 2027,
- *   chỉ cần chỉnh sửa trực tiếp trong file này. Toàn bộ giao diện tự đồng bộ.
+ * Đã cập nhật chính thức từ bộ tài liệu "final trại xuân" (22/12/2026):
+ * - Chương trình Hội trại Xuân 2027 (28/01 – 29/01/2027)
+ * - Sơ đồ Hội trại Xuân 2027 – Bố trí 10 cụm lớp (68 lớp)
+ * - Bảng phân chia 10 cụm lớp
+ * - Nội quy Hội trại Xuân 2027 (15 điều, ký bởi Trưởng BTC Trần Minh Hải)
+ * - 3 tài liệu PDF đính kèm (Sơ đồ, Đơn tham gia, Đơn không tham gia)
  */
 
 window.CAMP_CONFIG = {
@@ -17,10 +20,10 @@ window.CAMP_CONFIG = {
   },
   datesLabel: '28/01 – 29/01/2027',
   datesShort: '02 ngày (28/01 – 29/01/2027)',
-  locationName: 'Trung đoàn 812',
-  locationAddress: 'Trung đoàn 812, xã Tuyên Quang, tỉnh Lâm Đồng',
+  locationName: 'Trung đoàn BB812',
+  locationAddress: 'Trung đoàn BB812, xã Tuyên Quang, tỉnh Lâm Đồng',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Trung+doan+812+Tuyen+Quang+Lam+Dong',
-  signer: 'Hiệu trưởng Trần Minh Hải',
+  signer: 'Trưởng BTC Trần Minh Hải',
   orgTop: 'SỞ GIÁO DỤC VÀ ĐÀO TẠO LÂM ĐỒNG',
   orgSchool: 'TRƯỜNG THPT PHAN BỘI CHÂU - PHAN THIẾT',
   fanpageUrl: 'https://www.facebook.com/clbbaochipbc/',
@@ -30,20 +33,36 @@ window.CAMP_CONFIG = {
     categoryUrl: 'https://dplay.ttkt.gt.tc/backend/api.php?action=get_category_videos&id=cat_6b2a75acf33d3',
     embedBase: 'https://dplay.ttkt.gt.tc/#/embed/'
   },
-  defaultCard: {
-    name: 'Cao Phạm Anh Duy',
-    className: '12A5',
-    stt: '12',
-    code: '63036',
-    role: 'HỌC SINH'
-  },
   hotlines: [
-    { name: 'Thầy Nguyễn Thanh Xuân', role: 'Bí thư Đoàn trường', phone: '0356155276' },
+    { name: 'Thầy Nguyễn Thanh Xuân', role: 'Bí thư Đoàn trường · Đường dây nóng', phone: '0356155276' },
     { name: 'Thầy Phan Bá Linh', role: 'Phó Bí thư Đoàn trường', phone: '0362123721' },
-    { name: 'Cô Trần Thị Bích Dung', role: 'Phó Bí thư Đoàn trường', phone: '0918260349' },
-    { name: 'Cô Thuỷ', role: 'Đường dây nóng Nội quy', phone: '0912259119' }
+    { name: 'Cô Trần Thị Bích Dung', role: 'Phó Bí thư Đoàn trường', phone: '0918260349' }
   ]
 };
+
+/**
+ * TÀI LIỆU PDF ĐÍNH KÈM (hiển thị trong tab Lịch trình)
+ */
+window.ATTACHED_DOCS = [
+  {
+    title: 'Sơ đồ Hội trại Xuân 2027',
+    meta: 'PDF · Bố trí 10 cụm lớp (68 lớp)',
+    url: 'assets/docs/so-do-hoi-trai-xuan-2027.pdf',
+    fileName: 'So-do-Hoi-trai-Xuan-2027.pdf'
+  },
+  {
+    title: 'Đơn tham gia Hội trại Xuân 2027',
+    meta: 'PDF · Mẫu đơn dành cho học sinh tham gia',
+    url: 'assets/docs/don-tham-gia-hoi-trai-xuan-2027.pdf',
+    fileName: 'Don-tham-gia-Hoi-trai-Xuan-2027.pdf'
+  },
+  {
+    title: 'Đơn xin phép không tham gia Hội trại Xuân 2027',
+    meta: 'PDF · Mẫu đơn xin phép nghỉ tham gia',
+    url: 'assets/docs/don-khong-tham-gia-hoi-trai-xuan-2027.pdf',
+    fileName: 'Don-khong-tham-gia-Hoi-trai-Xuan-2027.pdf'
+  }
+];
 
 /**
  * LỊCH TRÌNH CHÍNH THỨC HỘI TRẠI XUÂN 2027 (28/01 – 29/01/2027)
@@ -113,23 +132,24 @@ window.SCHEDULE_DATA = [
 ];
 
 /**
- * PHÂN ĐỘI 8 ĐỘI (Trò chơi lớn & 3 trò Team Building)
- * Nguồn: HUONG DAN HOI TRAI XUAN PBC 2026 & TEAM BUILDING 1/2/3
+ * PHÂN CHIA 10 CỤM LỚP CHÍNH THỨC 2027 (68 lớp: 8 cụm 7 lớp + 2 cụm 6 lớp)
+ * Nguồn: Bảng phân chia 10 cụm lớp.docx
  */
-window.TEAMS_DATA = [
-  { id: 1, name: 'Đội 1', classes: ['12A1', '12A4', '12A8', '11A12', '11A8', '11A3', '10A2', '10B1', '10C1'] },
-  { id: 2, name: 'Đội 2', classes: ['12A14', '12C2', '12A11', '11A1', '11C1', '11B3', '10C4', '10B2', '10E1'] },
-  { id: 3, name: 'Đội 3', classes: ['12A7', '12C1', '12A2', '11A9', '11C3', '11A16', '10A1', '10C2'] },
-  { id: 4, name: 'Đội 4', classes: ['12A10', '12A5', '12C4', '11A6', '11B4', '11A14', '10B4', '10E2'] },
-  { id: 5, name: 'Đội 5', classes: ['12A13', '12A9', '12C6', '11A4', '11C2', '11A11', '10A6', '10D2'] },
-  { id: 6, name: 'Đội 6', classes: ['12A6', '12A15', '11B2', '11A7', '11A10', '10D1', '10C5', '10A7'] },
-  { id: 7, name: 'Đội 7', classes: ['12A3', '12A12', '12C5', '11A2', '11C4', '11A15', '10A3', '10B3'] },
-  { id: 8, name: 'Đội 8', classes: ['12A16', '12C3', '11A5', '11B1', '11A13', '10A4', '10A5', '10C3'] }
+window.CLUSTERS_DATA = [
+  { id: '01', name: 'Cụm 01', color: '#DCEBFA', stroke: '#4A79B0', side: 'Cạnh dưới bên trái Trại Chỉ Huy', classes: ['10C1', '10C2', '11A1', '11A2', '12A1', '12A2', '12A3'] },
+  { id: '02', name: 'Cụm 02', color: '#DFF2EC', stroke: '#3D8C78', side: 'Cạnh trái (phía dưới)', classes: ['10A1', '10A2', '11B3', '11B4', '12A7', '12A8', '12A9'] },
+  { id: '03', name: 'Cụm 03', color: '#FCF3CE', stroke: '#B08F2B', side: 'Cạnh trái (phía trên)', classes: ['10A3', '10A4', '11C1', '11C2', '12A10', '12A11', '12A12'] },
+  { id: '04', name: 'Cụm 04', color: '#F9E1E5', stroke: '#B85A6C', side: 'Cạnh trên (góc trái)', classes: ['10A5', '10A6', '11D1', '11D2', '12C1', '12C2'] },
+  { id: '05', name: 'Cụm 05', color: '#EAE1F7', stroke: '#7B58AC', side: 'Cạnh trên (giữa trái)', classes: ['10A7', '10A8', '11E1', '11E2', '12C3', '12C4'] },
+  { id: '06', name: 'Cụm 06', color: '#DEF2F4', stroke: '#3A8E99', side: 'Cạnh trên (giữa phải)', classes: ['10B1', '10B2', '11C3', '11C4', '11C5', '12A15', '12A16'] },
+  { id: '07', name: 'Cụm 07', color: '#FCE8D5', stroke: '#BD783A', side: 'Cạnh trên (góc phải)', classes: ['10B3', '10B4', '10B5', '11A7', '12A4', '12A5', '12A6'] },
+  { id: '08', name: 'Cụm 08', color: '#E8F3DC', stroke: '#62943D', side: 'Cạnh phải (phía trên)', classes: ['10C3', '10C4', '10C5', '11B1', '11B2', '12A13', '12A14'] },
+  { id: '09', name: 'Cụm 09', color: '#DFE8F9', stroke: '#4A6BB5', side: 'Cạnh phải (phía dưới)', classes: ['10D1', '10D2', '10D3', '11A3', '11A4', '12B1', '12B2'] },
+  { id: '10', name: 'Cụm 10', color: '#FADED6', stroke: '#B85D43', side: 'Cạnh dưới bên phải Trại Chỉ Huy', classes: ['10E1', '10E2', '10E3', '11A5', '11A6', '12B3', '12B4'] }
 ];
 
 /**
  * LỊCH LƯỢT XE BUÝT ĐƯA ĐÓN THEO LỚP (THAM CHIẾU 2026)
- * Nguồn: DANH SÁCH LƯỢT ĐI CÁC LỚP HỘI TRẠI 2026.xlsx
  */
 window.BUS_SCHEDULE = [
   {
@@ -171,209 +191,141 @@ window.BUS_SCHEDULE = [
 ];
 
 /**
- * SƠ ĐỒ MẶT BẰNG HỘI TRẠI (THAM CHIẾU TỪ "Sơ đồ trại xuân.jpg" — UNOFFICIAL)
+ * SƠ ĐỒ MẶT BẰNG HỘI TRẠI XUÂN 2027 (68 lớp / 10 cụm lớp)
+ * Nguồn: Sơ đồ Hội trại Xuân 2027 - Bố trí 10 cụm lớp.pdf
  * viewBox chuẩn: 0 0 1200 720
- * Chú thích vòm:
- *   purple = 3 vòm (Tím)
- *   white  = 2 vòm (Trắng)
- *   orange = 1 vòm (Cam)
- *   red    = Để trống (Đỏ)
- *
- * BTC chỉ cần sửa tọa độ x, y hoặc tentType ở mảng CAMP_ZONES dưới đây khi có sơ đồ 2027 chính thức.
  */
 window.CAMP_ZONES = (() => {
   const zones = [];
-
   const getGrade = (id) => {
     if (id.startsWith('10')) return '10';
     if (id.startsWith('11')) return '11';
     if (id.startsWith('12')) return '12';
     return 'facility';
   };
+  const clusterMap = {};
+  window.CLUSTERS_DATA.forEach((c) => { clusterMap[c.id] = c; });
 
-  // Hàng trên: 26 lớp từ trái sang phải
-  const topRow = [
-    ['10A1', 'white'], ['10A2', 'white'], ['10A3', 'white'], ['10A4', 'red'], ['10A7', 'red'],
-    ['11A4', 'orange'], ['11A5', 'orange'], ['11A7', 'orange'], ['11A8', 'orange'], ['11A13', 'orange'],
-    ['10B3', 'red'], ['10B4', 'orange'], ['10C2', 'orange'], ['10C3', 'white'], ['10C4', 'white'],
-    ['10C5', 'red'], ['10D1', 'orange'], ['10D2', 'white'], ['10E1', 'red'], ['10E2', 'red'],
-    ['11B4', 'orange'], ['11B3', 'orange'], ['11B2', 'white'], ['11B1', 'red'], ['12C6', 'white'], ['12C5', 'orange']
+  // Cạnh trên: 26 lớp (Cụm 04 + 05 + 06 + 07)
+  const topList = [
+    ['10A5', '04'], ['10A6', '04'], ['11D1', '04'], ['11D2', '04'], ['12C1', '04'], ['12C2', '04'],
+    ['10A7', '05'], ['10A8', '05'], ['11E1', '05'], ['11E2', '05'], ['12C3', '05'], ['12C4', '05'],
+    ['10B1', '06'], ['10B2', '06'], ['11C3', '06'], ['11C4', '06'], ['11C5', '06'], ['12A15', '06'], ['12A16', '06'],
+    ['10B3', '07'], ['10B4', '07'], ['10B5', '07'], ['11A7', '07'], ['12A4', '07'], ['12A5', '07'], ['12A6', '07']
   ];
-  topRow.forEach(([id, tent], i) => {
+  topList.forEach(([id, cid], i) => {
+    const cl = clusterMap[cid];
     zones.push({
-      id,
-      label: id,
-      grade: getGrade(id),
-      tent,
-      side: 'Cạnh trên (phía Bắc sân vận động)',
-      x: 118 + i * 37.2,
-      y: 66,
-      w: 35,
-      h: 22
+      id, label: id, grade: getGrade(id), clusterId: cid, clusterName: cl.name,
+      color: cl.color, stroke: cl.stroke, side: cl.side,
+      x: 108 + i * 38, y: 60, w: 37, h: 26
     });
   });
 
-  // Cột trái: 14 lớp từ trên xuống dưới
-  const leftCol = [
-    ['11A1', 'white'], ['11A2', 'white'], ['11A3', 'white'], ['10B1', 'white'], ['10B2', 'white'],
-    ['10A5', 'white'], ['10A6', 'white'], ['10C1', 'white'], ['11A6', 'purple'], ['11A9', 'white'],
-    ['12A10', 'white'], ['12A9', 'white'], ['11A12', 'white'], ['11A14', 'white']
+  // Cạnh trái: 14 lớp (Cụm 03 trên + Cụm 02 dưới)
+  const leftList = [
+    ['10A3', '03'], ['10A4', '03'], ['11C1', '03'], ['11C2', '03'], ['12A10', '03'], ['12A11', '03'], ['12A12', '03'],
+    ['10A1', '02'], ['10A2', '02'], ['11B3', '02'], ['11B4', '02'], ['12A7', '02'], ['12A8', '02'], ['12A9', '02']
   ];
-  leftCol.forEach(([id, tent], i) => {
+  leftList.forEach(([id, cid], i) => {
+    const cl = clusterMap[cid];
     zones.push({
-      id,
-      label: id,
-      grade: getGrade(id),
-      tent,
-      side: 'Cạnh trái (phía Tây sân vận động)',
-      x: 78,
-      y: 102 + i * 24.5,
-      w: 44,
-      h: 22
+      id, label: id, grade: getGrade(id), clusterId: cid, clusterName: cl.name,
+      color: cl.color, stroke: cl.stroke, side: cl.side,
+      x: 52, y: 94 + i * 25.5, w: 50, h: 24.5
     });
   });
 
-  // Cột phải: 14 lớp từ trên xuống dưới
-  const rightCol = [
-    ['12C2', 'orange'], ['11C3', 'orange'], ['11C1', 'orange'], ['11A15', 'red'], ['12A16', 'orange'],
-    ['12A15', 'red'], ['12A2', 'red'], ['12A13', 'red'], ['12A12', 'orange'], ['12A11', 'orange'],
-    ['11A10', 'orange'], ['11A11', 'red'], ['12A6', 'orange'], ['12A5', 'orange']
+  // Cạnh phải: 14 lớp (Cụm 08 trên + Cụm 09 dưới)
+  const rightList = [
+    ['10C3', '08'], ['10C4', '08'], ['10C5', '08'], ['11B1', '08'], ['11B2', '08'], ['12A13', '08'], ['12A14', '08'],
+    ['10D1', '09'], ['10D2', '09'], ['10D3', '09'], ['11A3', '09'], ['11A4', '09'], ['12B1', '09'], ['12B2', '09']
   ];
-  rightCol.forEach(([id, tent], i) => {
+  rightList.forEach(([id, cid], i) => {
+    const cl = clusterMap[cid];
     zones.push({
-      id,
-      label: id,
-      grade: getGrade(id),
-      tent,
-      side: 'Cạnh phải (phía Đông sân vận động)',
-      x: 1078,
-      y: 102 + i * 24.5,
-      w: 44,
-      h: 22
+      id, label: id, grade: getGrade(id), clusterId: cid, clusterName: cl.name,
+      color: cl.color, stroke: cl.stroke, side: cl.side,
+      x: 1098, y: 94 + i * 25.5, w: 50, h: 24.5
     });
   });
 
-  // Hàng dưới bên trái Trại Chỉ Huy: 6 lớp
-  const bottomLeft = [
-    ['11A16', 'white'], ['12C1', 'white'], ['12C3', 'white'],
-    ['12C4', 'white'], ['11C2', 'white'], ['11C4', 'purple']
-  ];
-  bottomLeft.forEach(([id, tent], i) => {
+  // Cạnh dưới bên trái: 7 lớp (Cụm 01)
+  ['10C1', '10C2', '11A1', '11A2', '12A1', '12A2', '12A3'].forEach((id, i) => {
+    const cl = clusterMap['01'];
     zones.push({
-      id,
-      label: id,
-      grade: getGrade(id),
-      tent,
-      side: 'Cạnh dưới bên trái Trại Chỉ Huy',
-      x: 120 + i * 48,
-      y: 448,
-      w: 45,
-      h: 24
+      id, label: id, grade: getGrade(id), clusterId: '01', clusterName: cl.name,
+      color: cl.color, stroke: cl.stroke, side: cl.side,
+      x: 52 + i * 48, y: 458, w: 46, h: 26
     });
   });
 
-  // Hàng dưới bên phải Trại Chỉ Huy: 6 lớp
-  const bottomRight = [
-    ['12A1', 'white'], ['12A14', 'purple'], ['12A3', 'white'],
-    ['12A4', 'white'], ['12A7', 'white'], ['12A8', 'white']
-  ];
-  bottomRight.forEach(([id, tent], i) => {
+  // Cạnh dưới bên phải: 7 lớp (Cụm 10)
+  ['10E1', '10E2', '10E3', '11A5', '11A6', '12B3', '12B4'].forEach((id, i) => {
+    const cl = clusterMap['10'];
     zones.push({
-      id,
-      label: id,
-      grade: getGrade(id),
-      tent,
-      side: 'Cạnh dưới bên phải Trại Chỉ Huy',
-      x: 792 + i * 48,
-      y: 448,
-      w: 45,
-      h: 24
+      id, label: id, grade: getGrade(id), clusterId: '10', clusterName: cl.name,
+      color: cl.color, stroke: cl.stroke, side: cl.side,
+      x: 812 + i * 48, y: 458, w: 46, h: 26
     });
   });
+
+  // Nhãn vị trí 10 cụm trên sân
+  window.CLUSTER_LABELS = [
+    { label: 'CỤM 04', color: '#F9E1E5', x: 222, y: 109 },
+    { label: 'CỤM 05', color: '#EAE1F7', x: 450, y: 109 },
+    { label: 'CỤM 06', color: '#DEF2F4', x: 697, y: 109 },
+    { label: 'CỤM 07', color: '#FCE8D5', x: 963, y: 109 },
+    { label: 'CỤM 03', color: '#FCF3CE', x: 146, y: 183 },
+    { label: 'CỤM 02', color: '#DFF2EC', x: 146, y: 362 },
+    { label: 'CỤM 08', color: '#E8F3DC', x: 1054, y: 183 },
+    { label: 'CỤM 09', color: '#DFE8F9', x: 1054, y: 362 },
+    { label: 'CỤM 01', color: '#DCEBFA', x: 218, y: 438 },
+    { label: 'CỤM 10', color: '#FADED6', x: 980, y: 438 }
+  ];
 
   // Các khu vực trung tâm & tiện ích
   const facilities = [
     {
       id: 'khu-lua-trai',
-      label: 'Sân vận động & Lửa trại',
-      shortLabel: 'LỬA TRẠI & TRÒ CHƠI',
-      grade: 'facility',
-      kind: 'arena',
-      side: 'Trung tâm Sân vận động 11 người – Trung đoàn 812',
-      desc: 'Khu vực tổ chức Khai mạc, Trò chơi vận động, Team Building, Đêm nhạc EDM và Chương trình Lửa trại.',
-      x: 170, y: 120, w: 860, h: 295
+      label: 'Khu tổ chức trò chơi & Lửa trại',
+      shortLabel: 'KHU TỔ CHỨC TRÒ CHƠI VÀ LỬA TRẠI',
+      grade: 'facility', kind: 'arena',
+      side: 'Trung tâm Sân vận động 11 người – Trung đoàn BB812',
+      desc: 'Khu vực tổ chức Khai mạc, Trò chơi vận động, Đêm nhạc EDM và Chương trình Lửa trại.',
+      x: 345, y: 162, w: 340, h: 120
     },
     {
       id: 'trai-chi-huy',
       label: 'Trại Chỉ Huy (BTC)',
-      shortLabel: 'TRẠI CHỈ HUY (BTC)',
-      grade: 'facility',
-      kind: 'hq',
+      shortLabel: 'TRẠI CHỈ HUY',
+      grade: 'facility', kind: 'hq',
       side: 'Trung tâm phía Nam sân vận động',
-      desc: 'Nơi làm việc của Ban Tổ Chức, tiếp nhận chấm Ẩm thực, hỗ trợ Y tế và xử lý sự cố (liên hệ hotline khi cần).',
-      x: 505, y: 428, w: 190, h: 52
-    },
-    {
-      id: 'ho-boi',
-      label: 'Hồ bơi Trung đoàn 812',
-      shortLabel: 'HỒ BƠI',
-      grade: 'facility',
-      kind: 'pool',
-      side: 'Phía Nam sân trại, đối diện dãy 12C1–11C4',
-      desc: 'Khu vực thi Đua thuyền năng lượng khối 11A. Lưu ý nội quy Điều 8: TUYỆT ĐỐI không lại gần ngoài giờ thi.',
-      x: 345, y: 504, w: 165, h: 66
-    },
-    {
-      id: 'wc-nu',
-      label: 'WC Nữ (2 dãy)',
-      shortLabel: 'WC NỮ',
-      grade: 'facility',
-      kind: 'wc',
-      side: 'Góc Tây Nam (gần đường vào)',
-      desc: 'Khu vệ sinh dành cho học sinh nữ, gồm 2 dãy nhà vệ sinh phía bên trái khu hồ bơi.',
-      x: 78, y: 494, w: 120, h: 86
-    },
-    {
-      id: 'wc-nam-1',
-      label: 'WC Nam (khu gần)',
-      shortLabel: 'WC NAM',
-      grade: 'facility',
-      kind: 'wc',
-      side: 'Phía Đông Nam (rẽ từ đường vào)',
-      desc: 'Khu vệ sinh dành cho học sinh nam ở phía phải khu vực trại.',
-      x: 1054, y: 496, w: 86, h: 72
-    },
-    {
-      id: 'wc-nam-2',
-      label: 'WC Nam (khu phụ)',
-      shortLabel: 'WC NAM (phụ)',
-      grade: 'facility',
-      kind: 'wc',
-      side: 'Bên kia đường vào Trung đoàn 812 (phía Đông Nam)',
-      desc: 'Khu vệ sinh nam dự phòng bên kia đường trục chính.',
-      x: 1068, y: 626, w: 86, h: 62
+      desc: 'Nơi làm việc của Ban Tổ Chức, tiếp nhận chấm Ẩm thực, hỗ trợ Y tế và xử lý sự cố (hotline thầy Xuân: 0356155276).',
+      x: 472, y: 446, w: 180, h: 46
     },
     {
       id: 'duong-vao',
-      label: 'Đường vào Trung đoàn 812',
+      label: 'Đường vào Trung đoàn BB812',
       shortLabel: 'ĐƯỜNG VÀO TRUNG ĐOÀN 812',
-      grade: 'facility',
-      kind: 'road',
+      grade: 'facility', kind: 'road',
       side: 'Trục đường chính phía Nam',
       desc: 'Cổng ra vào & tuyến xe buýt đưa đón. Khi ra vào cổng doanh trại phải xuất trình huy hiệu trại sinh.',
-      x: 40, y: 590, w: 1120, h: 30
+      x: 110, y: 534, w: 980, h: 48
+    },
+    {
+      id: 'ho-boi',
+      label: 'Hồ bơi Trung đoàn BB812',
+      shortLabel: 'HỒ BƠI',
+      grade: 'facility', kind: 'pool',
+      side: 'Bên kia đường vào (góc Tây Nam)',
+      desc: 'Khu vực thi Đua thuyền năng lượng khối 11A. Lưu ý Điều 8 Nội quy: TUYỆT ĐỐI không lại gần ngoài giờ thi.',
+      x: 210, y: 616, w: 160, h: 70
     }
   ];
 
   return zones.concat(facilities);
 })();
-
-window.TENT_META = {
-  purple: { label: '3 vòm (Tím)', color: '#6D35A8', stroke: '#4A1F7A', text: '#FFFFFF' },
-  white: { label: '2 vòm (Trắng)', color: '#FFFBF2', stroke: '#8E6B32', text: '#5E080B' },
-  orange: { label: '1 vòm (Cam)', color: '#F09D26', stroke: '#9E5805', text: '#3F1B00' },
-  red: { label: 'Để trống (Đỏ)', color: '#C61F25', stroke: '#7B0A0E', text: '#FFFFFF' }
-};
 
 /**
  * THỂ LỆ CHẤM ĐIỂM & CÁC HOẠT ĐỘNG THI
@@ -467,14 +419,14 @@ window.RULES_RUBRIC = [
   {
     id: 'team-building',
     title: '3 Trò chơi Team Building & Trò chơi lớn',
-    points: '08 Đội',
-    summary: 'BTC chia 66 lớp thành 08 đội liên khối (Giải mỗi trò: 1 Nhất, 1 Nhì, 2 Ba).',
+    points: '10 Cụm lớp',
+    summary: '68 lớp được chia thành 10 cụm lớp (8 cụm 7 lớp + 2 cụm 6 lớp) bố trí liền kề.',
     sections: [
       {
         heading: '1. Rước Trạng về làng (2 HS/lớp: 1 nam, 1 nữ)',
         bullets: [
           'Hai bạn nam đan tay làm kiệu khiêng bạn nữ đội mão Trạng tự làm qua đường cắm cờ',
-          'Đội hoàn thành đủ 4 kiệu trước giành chiến thắng (chạm cờ, lấn làn, rớt mão quay lại vạch xuất phát)'
+          'Đội hoàn thành đủ lượt kiệu trước giành chiến thắng (chạm cờ, lấn làn, rớt mão quay lại vạch xuất phát)'
         ]
       },
       {
@@ -494,7 +446,7 @@ window.RULES_RUBRIC = [
       {
         heading: '4. Trò chơi lớn (2h00\' – 6h30\' sáng 29/01)',
         bullets: [
-          'Mỗi lớp cử 03 học sinh theo đúng biên chế 08 đội',
+          'Mỗi lớp cử 03 học sinh tham gia theo biên chế BTC',
           'Điểm Trò chơi lớn và Ẩm thực được tính hệ số 2 khi xét giải toàn đoàn (tham chiếu)'
         ]
       }
@@ -503,32 +455,32 @@ window.RULES_RUBRIC = [
 ];
 
 /**
- * QUY ĐỊNH TRANG PHỤC (theo Hướng dẫn Hội trại Xuân)
+ * QUY ĐỊNH TRANG PHỤC (cập nhật theo Nội quy Hội trại Xuân 2027)
  */
 window.DRESS_CODE = [
-  { activity: 'Khai mạc, chấm trang trí, triển lãm Sắc Xuân, gian hàng khéo tay', attire: 'Áo Đoàn, quần tây đồng phục' },
-  { activity: 'Đêm nhạc EDM, lửa trại', attire: 'Áo lớp' },
-  { activity: 'Tên lửa nước, Trò chơi lớn, Team Building', attire: 'Đồng phục thể dục trường (không mặc quần lửng, quần đùi)' },
-  { activity: 'Các hoạt động còn lại', attire: 'Tự do nhưng lịch sự, kín đáo (nữ không mặc váy)' }
+  { activity: 'Ngày 28/01/2027 (nhập trại, vận động, trò chơi)', attire: 'Đồng phục thể dục của trường' },
+  { activity: 'Buổi tối ngày thứ nhất & ngày bế mạc', attire: 'Quần tây, áo đồng phục trường hoặc áo lớp' },
+  { activity: 'Quy định chung cho tất cả trại sinh', attire: 'Không mặc quần lửng, quần đùi (nam & nữ); nữ không mặc váy' }
 ];
 
 /**
- * 15 ĐIỀU NỘI QUY HỘI TRẠI XUÂN (nguồn: Nội qui Hội trại Xuân 2026.pdf)
+ * 15 ĐIỀU NỘI QUY HỘI TRẠI XUÂN 2027
+ * Nguồn: NỘI QUI HỘI TRẠI XUÂN 2027.doc (Phú Thuỷ, ngày 10/01/2027 – Trưởng BTC Trần Minh Hải)
  */
 window.CAMP_RULES = [
-  'Tổ chức cắm trại đúng vị trí, diện tích được BTC phân bổ, đúng thời gian và tiến độ theo quy định.',
-  'Chấp hành nghiêm túc giờ giấc và hiệu lệnh của BTC. Không tự ý rời khỏi khu vực hội trại khi chưa có sự đồng ý của BTC (trường hợp đặc biệt cần GVCN bảo lãnh).',
-  'Mang huy hiệu trại sinh suốt thời gian hội trại; xuất trình khi ra vào cổng doanh trại quân đội. Đảm bảo trang phục theo quy định BTC (không quần lửng, quần đùi, không mặc váy).',
-  'Không mang vũ khí, vật sắc nhọn, vật liệu cháy nổ, pháo nổ/pháo hoa; không rượu bia, chất kích thích; không đánh bài ăn tiền hay trò chơi không lành mạnh.',
-  'Không đưa người lạ vào khu vực hội trại khi chưa được sự đồng ý của BTC.',
-  'Không sử dụng phương tiện cá nhân đi lại suốt thời gian hội trại. Không mang trang sức quý giá, điện thoại đắt tiền và nhiều tiền mặt.',
-  'Không chặt phá cây xanh, bẻ hoa, không tự ý vào khu phòng ban của Trung đoàn 812. Đi vệ sinh đúng nơi quy định; dọn sạch rác trước khi bế mạc.',
-  'Giữ gìn trật tự, yên lặng trong lều trại sau 22h đêm. Tuyệt đối không đến gần khu vực hồ bơi (trừ lúc thi Đua thuyền năng lượng) và khu vực huấn luyện của Trung đoàn 812.',
-  'Xây dựng tinh thần đoàn kết, thân ái, vui vẻ, hòa đồng giữa các trại sinh và các tiểu trại.',
-  'Trả đầy đủ dụng cụ, vật dụng mượn của tiểu trại hoặc BTC. Mọi hư hỏng, mất mát phải chịu trách nhiệm bồi thường.',
-  'Nguồn điện chỉ dùng để thắp sáng và trang trí. Không dùng thiết bị điện, âm thanh công suất lớn hoặc bình đun nước siêu tốc.',
-  'Nghiêm cấm mọi hành vi gây mất đoàn kết, mất an ninh trật tự, an toàn trong khu vực trại.',
+  'Tổ chức cắm trại đúng vị trí, diện tích được Ban Tổ chức (BTC) phân bổ, đúng thời gian và tiến độ theo qui định.',
+  'Chấp hành nghiêm túc giờ giấc và hiệu lệnh của BTC. Không tự ý rời khỏi khu vực hội trại khi chưa có sự đồng ý của BTC. Trường hợp đặc biệt phải có sự đồng ý, bảo lãnh của GVCN.',
+  'Phải mang huy hiệu trại sinh trong suốt thời gian hội trại. Khi ra vào cổng doanh trại quân đội phải xuất trình huy hiệu trại sinh. Ngày 28/01/2027, tất cả trại sinh mặc đồng phục thể dục của trường. Buổi tối 28/01 và ngày 29/01/2027 (bản gốc ghi 30/01 và 31/01/2027) mặc quần tây, áo đồng phục trường hoặc áo lớp. Phải đảm bảo trang phục theo quy định của BTC, không mặc quần lửng, quần đùi (cả nam và nữ); không mặc váy (đối với nữ).',
+  'Không mang vào khu vực cắm trại các loại vũ khí (các vật sắc nhọn, dao, súng cao su…), vật liệu cháy nổ, công cụ hỗ trợ và đốt pháo nổ, pháo hoa nổ các loại; không uống rượu, bia và sử dụng các chất kích thích, chất gây nghiện; không được tổ chức đánh bài ăn tiền (được phép đánh bài giải trí) và các hình thức vui chơi giải trí không lành mạnh khác.',
+  'Không đưa người lạ vào trong khu vực hội trại khi chưa được sự đồng ý của Ban Tổ chức Hội trại.',
+  'Không sử dụng phương tiện cá nhân đi lại trong suốt thời gian Hội trại. Trường hợp ra về phải đi taxi hoặc người thân đưa đón. Không mang theo đồ trang sức quý giá, điện thoại đắt tiền và tiền mặt quá nhiều.',
+  'Không chặt phá cây xanh, bẻ hoa, không tự ý đi vào các khu vực phòng ban của đơn vị chủ quản (Trung đoàn BB812). Đi vệ sinh phải đúng nơi qui định theo hướng dẫn của BTC Hội trại. Trước khi bế mạc Hội trại các lớp phải làm vệ sinh sạch sẽ khu vực cắm trại của lớp mình, đổ rác đúng nơi qui định theo hướng dẫn của BTC. Nếu lớp nào vi phạm các nội dung này sẽ không tính điểm toàn đoàn Hội trại.',
+  'Giữ gìn trật tự, yên lặng trong lều trại sau 22h đêm. Tuyệt đối không được đến gần khu vực hồ bơi (trừ thời gian thi Đua thuyền năng lượng), khu vực huấn luyện của Trung đoàn BB812.',
+  'Xây dựng tinh thần đoàn kết, thân ái, vui vẻ, hòa đồng giữa các trại sinh và giữa các tiểu trại với nhau.',
+  'Phải trả đầy đủ các dụng cụ, vật dụng mượn của các tiểu trại hoặc của BTC. Mọi hư hỏng, mất mát phải chịu trách nhiệm bồi thường.',
+  'Nguồn điện chỉ được sử dụng để thắp sáng và trang trí. Không sử dụng các thiết bị điện, âm thanh có công suất lớn, bình đun nước sôi siêu tốc để đun nước…',
+  'Nghiêm cấm mọi hành vi, hành động gây mất đoàn kết, mất an ninh trật tự, an toàn trong khu vực trại.',
   'Mỗi tiểu trại tự phân công thành viên trực tại trại để bảo vệ tài sản của tiểu trại mình.',
-  'Khi có vấn đề phát sinh ngoài quy định, chỉ có Trưởng BTC là người duy nhất có quyền giải quyết và xử lý.',
-  'Mọi vi phạm sẽ bị trừ điểm thi đua và xử lý theo quy định của nhà trường.'
+  'Khi có vấn đề phát sinh không được nêu trong quy định này chỉ có Trưởng BTC là người duy nhất có quyền giải quyết và xử lí.',
+  'Mọi hình thức vi phạm sẽ bị trừ điểm thi đua và xử lí theo quy định của nhà trường. Ban Tổ chức Hội trại có trách nhiệm phổ biến nội dung bảng nội quy này đến từng thành viên tham dự trại và nhắc nhở các trại sinh nghiêm chỉnh chấp hành.'
 ];

@@ -52,9 +52,9 @@
     return String(cls ?? '').toUpperCase().replace(/\s+/g, '');
   }
 
-  function findTeamByClass(cls) {
+  function findClusterByClass(cls) {
     const key = normClass(cls);
-    return window.TEAMS_DATA.find((t) => t.classes.some((c) => normClass(c) === key)) || null;
+    return window.CLUSTERS_DATA.find((c) => c.classes.some((x) => normClass(x) === key)) || null;
   }
 
   function findBusByClass(cls) {
@@ -523,7 +523,28 @@
     });
   }
 
-  /* ---------------- TAB 3: INTERACTIVE SVG CAMP MAP ---------------- */
+  /* ---------------- TAB 1: TÀI LIỆU PDF ĐÍNH KÈM ---------------- */
+  function renderAttachedDocs() {
+    const host = $('#attachedDocsList');
+    if (!host || !Array.isArray(window.ATTACHED_DOCS)) return;
+    host.innerHTML = window.ATTACHED_DOCS.map(
+      (doc) => `
+      <a class="doc-item" href="${escHtml(doc.url)}" target="_blank" rel="noopener noreferrer" download="${escHtml(doc.fileName || '')}">
+        <span class="doc-icon" aria-hidden="true">PDF</span>
+        <div class="doc-info">
+          <p class="doc-title">${escHtml(doc.title)}</p>
+          <p class="doc-meta">${escHtml(doc.meta)}</p>
+        </div>
+        <svg class="icon-sm doc-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+      </a>`
+    ).join('');
+  }
+
+  /* ---------------- TAB 3: INTERACTIVE SVG CAMP MAP (2027 · 10 CỤM LỚP) ---------------- */
   function svgEl(tag, attrs = {}) {
     const el = document.createElementNS(SVG_NS, tag);
     Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
@@ -534,112 +555,111 @@
     const svg = $('#campMapSvg');
     svg.innerHTML = '';
 
-    const defs = svgEl('defs');
-    const grass = svgEl('linearGradient', { id: 'grassGrad', x1: '0', y1: '0', x2: '0', y2: '1' });
-    grass.appendChild(svgEl('stop', { offset: '0%', 'stop-color': '#3f7633' }));
-    grass.appendChild(svgEl('stop', { offset: '100%', 'stop-color': '#2e5825' }));
-    defs.appendChild(grass);
-
-    const water = svgEl('linearGradient', { id: 'poolGrad', x1: '0', y1: '0', x2: '1', y2: '1' });
-    water.appendChild(svgEl('stop', { offset: '0%', 'stop-color': '#38bdf8' }));
-    water.appendChild(svgEl('stop', { offset: '100%', 'stop-color': '#0284c7' }));
-    defs.appendChild(water);
-    svg.appendChild(defs);
-
-    svg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1200, height: 720, fill: 'url(#grassGrad)' }));
+    // Nền sáng sạch giống bản PDF gốc để dễ nhìn trên cả iOS & Android
+    svg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1200, height: 720, fill: '#FFFDF8' }));
 
     const title = svgEl('text', {
       x: 600,
-      y: 38,
+      y: 36,
       'text-anchor': 'middle',
-      fill: '#fff7e6',
+      fill: '#9E1115',
       'font-size': '22',
       'font-weight': '800',
       'font-family': 'Be Vietnam Pro, sans-serif'
     });
-    title.textContent = 'SƠ ĐỒ SÂN VẬN ĐỘNG TRUNG ĐOÀN 812 (THAM CHIẾU)';
+    title.textContent = 'SƠ ĐỒ HỘI TRẠI XUÂN NĂM 2027';
     svg.appendChild(title);
 
-    svg.appendChild(svgEl('rect', { x: 215, y: 486, width: 22, height: 210, fill: '#474747' }));
-    svg.appendChild(svgEl('rect', { x: 584, y: 480, width: 32, height: 112, fill: '#474747' }));
-    svg.appendChild(svgEl('rect', { x: 966, y: 486, width: 26, height: 210, fill: '#474747' }));
-    svg.appendChild(svgEl('rect', { x: 992, y: 522, width: 64, height: 20, fill: '#474747' }));
+    // Chữ sân vận động giữa sân
+    const fieldText = svgEl('text', {
+      x: 590,
+      y: 362,
+      'text-anchor': 'middle',
+      fill: '#2b1414',
+      'font-size': '21',
+      'font-weight': '800',
+      'font-family': 'Be Vietnam Pro, sans-serif'
+    });
+    fieldText.textContent = 'Sân vận động 11 người của Trung đoàn BB812';
+    svg.appendChild(fieldText);
 
+    // Đường kẻ trục đường vào
+    svg.appendChild(svgEl('line', { x1: 110, y1: 534, x2: 1090, y2: 534, stroke: '#2b1414', 'stroke-width': 2.5 }));
+    svg.appendChild(svgEl('line', { x1: 110, y1: 582, x2: 1090, y2: 582, stroke: '#2b1414', 'stroke-width': 2.5 }));
+
+    // Nhãn 10 cụm trên sân
+    (window.CLUSTER_LABELS || []).forEach((cl) => {
+      const g = svgEl('g', {
+        class: 'map-zone',
+        'data-id': `cum-${cl.label}`,
+        'data-grade': 'cluster',
+        'data-cluster': cl.label
+      });
+      g.appendChild(svgEl('rect', {
+        x: cl.x - 42, y: cl.y - 14, width: 84, height: 22, rx: 5,
+        fill: cl.color, stroke: 'rgba(0,0,0,0.16)', 'stroke-width': 1
+      }));
+      const t = svgEl('text', {
+        x: cl.x, y: cl.y + 1, 'text-anchor': 'middle',
+        fill: '#2b1414', 'font-size': '11.5', 'font-weight': '800',
+        'font-family': 'Be Vietnam Pro, sans-serif'
+      });
+      t.textContent = cl.label;
+      g.appendChild(t);
+      svg.appendChild(g);
+    });
+
+    // Render tiện ích
     const facilities = window.CAMP_ZONES.filter((z) => z.grade === 'facility');
     facilities.forEach((z) => {
       const g = svgEl('g', { class: 'map-zone', 'data-id': z.id, 'data-grade': z.grade });
       if (z.kind === 'arena') {
-        g.appendChild(svgEl('rect', {
-          x: z.x, y: z.y, width: z.w, height: z.h, rx: 145, ry: 145,
-          fill: '#234a1c', stroke: '#f7f3e8', 'stroke-width': 4, class: 'zone-rect'
+        g.appendChild(svgEl('ellipse', {
+          cx: z.x + z.w / 2, cy: z.y + z.h / 2, rx: z.w / 2, ry: z.h / 2,
+          fill: '#FFF7E6', stroke: '#9E1115', 'stroke-width': 2.5, class: 'zone-rect'
         }));
         const t1 = svgEl('text', {
-          x: z.x + z.w / 2, y: z.y + 62, 'text-anchor': 'middle',
-          fill: '#ffe48f', 'font-size': '24', 'font-weight': '800', 'font-family': 'Be Vietnam Pro, sans-serif'
+          x: z.x + z.w / 2, y: z.y + z.h / 2 - 6, 'text-anchor': 'middle',
+          fill: '#2b1414', 'font-size': '19', 'font-weight': '800', 'font-family': 'Be Vietnam Pro, sans-serif'
         });
-        t1.textContent = 'KHU TỔ CHỨC TRÒ CHƠI & LỬA TRẠI';
+        t1.textContent = 'KHU TỔ CHỨC TRÒ';
         g.appendChild(t1);
-
-        const flame = svgEl('g', { transform: `translate(${z.x + z.w / 2}, ${z.y + 155})` });
-        flame.appendChild(svgEl('path', { d: 'M-22 36 L22 22 M-22 22 L22 36', stroke: '#7c3f1c', 'stroke-width': 7, 'stroke-linecap': 'round' }));
-        flame.appendChild(svgEl('path', { d: 'M0 -42 C26 -14 34 10 20 26 C8 38 -8 38 -20 26 C-34 10 -26 -14 0 -42 Z', fill: '#f97316' }));
-        flame.appendChild(svgEl('path', { d: 'M0 -24 C14 -6 17 8 10 19 C4 25 -4 25 -10 19 C-17 8 -14 -6 0 -24 Z', fill: '#fde047' }));
-        g.appendChild(flame);
-
         const t2 = svgEl('text', {
-          x: z.x + z.w / 2, y: z.y + z.h - 26, 'text-anchor': 'middle',
-          fill: 'rgba(255,247,230,0.72)', 'font-size': '15', 'font-weight': '600', 'font-family': 'Be Vietnam Pro, sans-serif'
+          x: z.x + z.w / 2, y: z.y + z.h / 2 + 20, 'text-anchor': 'middle',
+          fill: '#2b1414', 'font-size': '19', 'font-weight': '800', 'font-family': 'Be Vietnam Pro, sans-serif'
         });
-        t2.textContent = 'SÂN VẬN ĐỘNG 11 NGƯỜI – TRUNG ĐOÀN 812';
+        t2.textContent = 'CHƠI VÀ LỬA TRẠI';
         g.appendChild(t2);
       } else if (z.kind === 'hq') {
         g.appendChild(svgEl('rect', {
-          x: z.x, y: z.y, width: z.w, height: z.h, rx: 10,
-          fill: '#2b5ea8', stroke: '#ffe48f', 'stroke-width': 2.5, class: 'zone-rect'
+          x: z.x, y: z.y, width: z.w, height: z.h, rx: 6,
+          fill: '#FFF7E6', stroke: '#2b1414', 'stroke-width': 2.5, class: 'zone-rect'
         }));
         const t = svgEl('text', {
           x: z.x + z.w / 2, y: z.y + z.h / 2 + 6, 'text-anchor': 'middle',
-          fill: '#fff', 'font-size': '16', 'font-weight': '800', 'font-family': 'Be Vietnam Pro, sans-serif'
+          fill: '#9E1115', 'font-size': '16', 'font-weight': '800', 'font-family': 'Be Vietnam Pro, sans-serif'
         });
         t.textContent = z.shortLabel;
         g.appendChild(t);
       } else if (z.kind === 'pool') {
         g.appendChild(svgEl('rect', {
-          x: z.x, y: z.y, width: z.w, height: z.h, rx: 10,
-          fill: 'url(#poolGrad)', stroke: '#e0f2fe', 'stroke-width': 2.5, class: 'zone-rect'
+          x: z.x, y: z.y, width: z.w, height: z.h, rx: 8,
+          fill: '#E0F2FE', stroke: '#0284C7', 'stroke-width': 2.2, class: 'zone-rect'
         }));
         const t = svgEl('text', {
           x: z.x + z.w / 2, y: z.y + z.h / 2 + 6, 'text-anchor': 'middle',
-          fill: '#fff', 'font-size': '18', 'font-weight': '800', 'font-family': 'Be Vietnam Pro, sans-serif'
-        });
-        t.textContent = z.shortLabel;
-        g.appendChild(t);
-      } else if (z.kind === 'wc') {
-        g.appendChild(svgEl('rect', {
-          x: z.x, y: z.y, width: z.w, height: z.h, rx: 10,
-          fill: z.id === 'wc-nu' ? '#8c3b3b' : '#4b5563', stroke: '#fff7e6', 'stroke-width': 2, class: 'zone-rect'
-        }));
-        const t = svgEl('text', {
-          x: z.x + z.w / 2, y: z.y + z.h / 2 + 5, 'text-anchor': 'middle',
-          fill: '#fff', 'font-size': '14', 'font-weight': '800', 'font-family': 'Be Vietnam Pro, sans-serif'
+          fill: '#0369A1', 'font-size': '18', 'font-weight': '800', 'font-family': 'Be Vietnam Pro, sans-serif'
         });
         t.textContent = z.shortLabel;
         g.appendChild(t);
       } else if (z.kind === 'road') {
         g.appendChild(svgEl('rect', {
-          x: z.x, y: z.y, width: z.w, height: z.h, rx: 6,
-          fill: '#3c3c3c', stroke: '#222', 'stroke-width': 1, class: 'zone-rect'
-        }));
-        g.appendChild(svgEl('line', {
-          x1: z.x + 20, y1: z.y + z.h / 2, x2: z.x + z.w - 20, y2: z.y + z.h / 2,
-          stroke: '#f5f5f5', 'stroke-width': 2, 'stroke-dasharray': '22 14', opacity: 0.7
-        }));
-        g.appendChild(svgEl('rect', {
-          x: 425, y: z.y + 3, width: 350, height: 24, rx: 4, fill: '#3c3c3c'
+          x: z.x, y: z.y + 2, width: z.w, height: z.h - 4,
+          fill: 'transparent', class: 'zone-rect'
         }));
         const t = svgEl('text', {
-          x: 600, y: z.y + 20, 'text-anchor': 'middle',
-          fill: '#fff', 'font-size': '14', 'font-weight': '800', 'letter-spacing': '1',
+          x: 600, y: z.y + 30, 'text-anchor': 'middle',
+          fill: '#2b1414', 'font-size': '19', 'font-weight': '700', 'letter-spacing': '0.5',
           'font-family': 'Be Vietnam Pro, sans-serif'
         });
         t.textContent = z.shortLabel;
@@ -652,27 +672,35 @@
       svg.appendChild(g);
     });
 
+    // Ghi chú nhỏ cuối sơ đồ giống PDF gốc
+    const note = svgEl('text', {
+      x: 410, y: 646, fill: '#5c4646', 'font-size': '14', 'font-weight': '600',
+      'font-family': 'Be Vietnam Pro, sans-serif'
+    });
+    note.textContent = '68 lớp / 10 cụm. Mỗi cụm được xếp thành một dãy liền nhau.';
+    svg.appendChild(note);
+
+    // Render toàn bộ 68 lớp theo màu cụm
     const classes = window.CAMP_ZONES.filter((z) => z.grade !== 'facility');
     classes.forEach((z) => {
-      const meta = window.TENT_META[z.tent] || window.TENT_META.white;
       const g = svgEl('g', {
         class: 'map-zone',
         'data-id': z.id,
         'data-grade': z.grade,
-        'data-tent': z.tent
+        'data-cluster': z.clusterName
       });
 
       g.appendChild(svgEl('rect', {
-        x: z.x, y: z.y, width: z.w, height: z.h, rx: 4,
-        fill: meta.color, stroke: meta.stroke, 'stroke-width': 1.5, class: 'zone-rect'
+        x: z.x, y: z.y, width: z.w, height: z.h, rx: 2,
+        fill: z.color, stroke: z.stroke, 'stroke-width': 1.4, class: 'zone-rect'
       }));
 
       const t = svgEl('text', {
         x: z.x + z.w / 2,
-        y: z.y + z.h / 2 + 3.8,
+        y: z.y + z.h / 2 + 3.6,
         'text-anchor': 'middle',
-        fill: meta.text,
-        'font-size': z.w < 38 ? '9.2' : '10.6',
+        fill: '#2b1414',
+        'font-size': z.w < 40 ? '8.8' : '10.6',
         'font-weight': '800',
         'font-family': 'Be Vietnam Pro, sans-serif'
       });
@@ -693,17 +721,22 @@
     $$('#campMapSvg .map-zone').forEach((node) => {
       const id = node.getAttribute('data-id');
       const grade = node.getAttribute('data-grade');
-      const tent = node.getAttribute('data-tent');
+      const clusterAttr = node.getAttribute('data-cluster') || '';
       const zone = window.CAMP_ZONES.find((z) => z.id === id);
+
+      if (grade === 'cluster') {
+        const showLabel = f === 'all' && (!q || norm(clusterAttr).includes(q));
+        node.classList.toggle('is-dimmed', !showLabel);
+        return;
+      }
 
       let filterOk = true;
       if (f === '10' || f === '11' || f === '12' || f === 'facility') {
         filterOk = grade === f;
-      } else if (f === 'red') {
-        filterOk = tent === 'red';
       }
 
-      const queryOk = !q || norm(`${zone.label} ${zone.shortLabel || ''} ${zone.side || ''} ${zone.desc || ''}`).includes(q);
+      const haystack = zone ? `${zone.label} ${zone.shortLabel || ''} ${zone.clusterName || ''} ${zone.side || ''} ${zone.desc || ''}` : '';
+      const queryOk = !q || norm(haystack).includes(q);
       node.classList.toggle('is-dimmed', !(filterOk && queryOk));
       node.classList.toggle('is-matched', Boolean(q && queryOk));
     });
@@ -763,19 +796,17 @@
       return;
     }
 
-    const meta = window.TENT_META[z.tent] || window.TENT_META.white;
-    const team = findTeamByClass(z.label);
+    const cluster = findClusterByClass(z.label);
     const bus = findBusByClass(z.label);
     openSheet(
       `Tiểu trại lớp ${z.label}`,
       `<dl class="detail-kv">
+        <dt>Cụm lớp (2027)</dt><dd>${cluster ? escHtml(cluster.name) : escHtml(z.clusterName || '—')}</dd>
         <dt>Khối lớp</dt><dd>Khối ${escHtml(z.grade)}</dd>
-        <dt>Số vòm (tham chiếu)</dt><dd>${escHtml(meta.label)}</dd>
         <dt>Vị trí trên sân</dt><dd>${escHtml(z.side)}</dd>
-        <dt>Đội thi liên khối</dt><dd>${team ? escHtml(team.name) : 'Đang cập nhật'}</dd>
         <dt>Lượt xe buýt (TC)</dt><dd>${bus ? `Đi ${escHtml(bus.depart)} · Về ${escHtml(bus.returnTime)}` : 'Đang cập nhật'}</dd>
       </dl>
-      <p style="margin:0;font-size:0.74rem;color:var(--ink-muted);">Lưu ý: Vị trí & số vòm đang hiển thị theo sơ đồ tham chiếu (chưa chính thức) và sẽ cập nhật khi có sơ đồ chính thức 2027.</p>`
+      <a class="btn btn-outline" style="width:100%;" href="assets/docs/so-do-hoi-trai-xuan-2027.pdf" target="_blank" rel="noopener noreferrer">Mở Sơ đồ PDF (zoom nét trên iOS)</a>`
     );
   }
 
@@ -921,28 +952,30 @@
   function renderTeams() {
     const host = $('#teamsGrid');
     const q = normClass(state.teamQuery);
+    const qNorm = norm(state.teamQuery);
 
-    const list = window.TEAMS_DATA.filter(
-      (t) => !q || t.classes.some((c) => normClass(c).includes(q)) || norm(t.name).includes(norm(state.teamQuery))
+    const list = window.CLUSTERS_DATA.filter(
+      (c) => !q || c.classes.some((cls) => normClass(cls).includes(q)) || norm(`${c.name} ${c.side}`).includes(qNorm)
     );
 
     if (!list.length) {
-      host.innerHTML = `<div class="empty-state">Không tìm thấy lớp “${escHtml(state.teamQuery)}”.</div>`;
+      host.innerHTML = `<div class="empty-state">Không tìm thấy lớp hoặc cụm “${escHtml(state.teamQuery)}”.</div>`;
       return;
     }
 
     host.innerHTML = list
       .map(
-        (t) => `
-        <div class="team-box">
+        (c) => `
+        <div class="team-box" style="border-left: 4px solid ${escHtml(c.stroke)};">
           <div class="team-name">
-            <span>${escHtml(t.name)} (${t.classes.length} lớp)</span>
+            <span>${escHtml(c.name)} (${c.classes.length} lớp)</span>
+            <span class="mini-pill" style="background:${escHtml(c.color)};color:#2b1414;">${escHtml(c.side)}</span>
           </div>
           <div class="team-classes">
-            ${t.classes
-              .map((c) => {
-                const hit = Boolean(q && normClass(c).includes(q));
-                return `<span class="cls-tag ${hit ? 'is-hit' : ''}">${escHtml(c)}</span>`;
+            ${c.classes
+              .map((cls) => {
+                const hit = Boolean(q && normClass(cls).includes(q));
+                return `<span class="cls-tag ${hit ? 'is-hit' : ''}">${escHtml(cls)}</span>`;
               })
               .join('')}
           </div>
@@ -1081,6 +1114,7 @@
 
     renderSchedule();
     initScheduleFilters();
+    renderAttachedDocs();
 
     initVideos();
 
