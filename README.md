@@ -10,7 +10,7 @@ web/
 ├── css/
 │   └── style.css   # Hệ thống màu sắc, họa tiết lễ hội & animation push-in/push-out
 └── js/
-    ├── data.js     # Nơi DUY NHẤT cần sửa khi cập nhật lịch, văn nghệ, sơ đồ, xe buýt
+    ├── data.js     # Nơi DUY NHẤT cần sửa khi cập nhật lịch, video, sơ đồ, xe buýt
     └── app.js      # Logic tương tác, bản đồ SVG, hiệu ứng hoa mai, .ics
 ```
 
@@ -42,6 +42,6 @@ Web tự động đọc các trường `name`, `class`, `stt`, `code`, `role`, h
 Mở `js/data.js`:
 - `CAMP_CONFIG`: thông tin chung, địa điểm, đường dây nóng, link Fanpage/YouTube.
 - `SCHEDULE_DATA`: đã cập nhật chính thức **28/01 – 29/01/2027**.
-- `PERFORMANCES_DATA`: thay 20 tiết mục khi có danh sách công diễn 2027.
+- `videoApi`: endpoint playlist DPlay và đường dẫn embed video.
 - `CAMP_ZONES`: chỉnh tọa độ `x`, `y`, `tent` (`purple`/`white`/`orange`/`red`) khi có sơ đồ chính thức 2027.
 - `BUS_SCHEDULE`: cập nhật lịch lượt xe buýt từng lớp 2027.

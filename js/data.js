@@ -3,7 +3,7 @@
  * Trường THPT Phan Bội Châu – Phan Thiết
  *
  * HƯỚNG DẪN CẬP NHẬT:
- * - Khi BTC có lịch văn nghệ, sơ đồ trại, hoặc lịch xe buýt chính thức 2027,
+ * - Khi BTC có sơ đồ trại, hoặc lịch xe buýt chính thức 2027,
  *   chỉ cần chỉnh sửa trực tiếp trong file này. Toàn bộ giao diện tự đồng bộ.
  */
 
@@ -25,6 +25,11 @@ window.CAMP_CONFIG = {
   orgSchool: 'TRƯỜNG THPT PHAN BỘI CHÂU - PHAN THIẾT',
   fanpageUrl: 'https://www.facebook.com/clbbaochipbc/',
   youtubeUrl: 'https://www.youtube.com/@tuoitrepbc2026/featured',
+  videoApi: {
+    origin: 'https://dplay.ttkt.gt.tc',
+    categoryUrl: 'https://dplay.ttkt.gt.tc/backend/api.php?action=get_category_videos&id=cat_6b2a75acf33d3',
+    embedBase: 'https://dplay.ttkt.gt.tc/#/embed/'
+  },
   defaultCard: {
     name: 'Cao Phạm Anh Duy',
     className: '12A5',
@@ -105,32 +110,6 @@ window.SCHEDULE_DATA = [
       { time: "8h30' – 10h00'", title: 'Vệ sinh khu vực trại; Dọn trại – Ra về', actor: 'Tất cả các trại sinh', tag: 'Bế mạc' }
     ]
   }
-];
-
-/**
- * DANH SÁCH 20 TIẾT MỤC VĂN NGHỆ (THAM CHIẾU 2026)
- */
-window.PERFORMANCES_DATA = [
-  { stt: 1, cls: '11A2', title: 'Trung đoàn 812', type: 'Hát - Múa', filterGroup: 'hat-mua', note: 'VNXK hát' },
-  { stt: 2, cls: '12A3', title: 'Con Đường Lý Tưởng Cách Mạng', type: 'Múa', filterGroup: 'mua', note: '' },
-  { stt: 3, cls: '12A11', title: 'Mùa Xuân Tiến Bước Theo Đảng', type: 'Múa', filterGroup: 'mua', note: '' },
-  { stt: 4, cls: '12C1', title: 'Tổ Quốc Trong Ánh Mặt Trời', type: 'Hát + Múa', filterGroup: 'hat-mua', note: '' },
-  { stt: 5, cls: '11A6', title: 'Ngàn Năm Hồn Nước - Vạn Dặm Vươn Xa', type: 'Múa', filterGroup: 'mua', note: '' },
-  { stt: 6, cls: '12A6', title: 'Mashup Vươn Vai Việt Nam', type: 'Múa', filterGroup: 'mua', note: '' },
-  { stt: 7, cls: '12A8', title: 'Mashup Còn Gì Đẹp Hơn + Made In Vietnam', type: 'Múa', filterGroup: 'mua', note: '' },
-  { stt: 8, cls: '12C4', title: 'Khúc Tráng Ca Giữa Hòa Bình', type: 'Hát + Múa', filterGroup: 'hat-mua', note: '' },
-  { stt: 9, cls: '10A4', title: 'Mashup Nhà Tôi Có Treo Một Lá Cờ + Kiếp Sau Vẫn Là Người Việt Nam', type: 'Múa', filterGroup: 'mua', note: '' },
-  { stt: 10, cls: '12C5', title: 'Mashup Cánh Chim Phượng Hoàng + Kiếp Sau Vẫn Là Người Việt Nam + Ngợi Ca Đất Nước Anh Hùng', type: 'Múa', filterGroup: 'mua', note: '' },
-  { stt: 11, cls: '12C6', title: 'Mashup Đường Lên Phía Trước + Mặt Trời Trong Bóng Tối', type: 'Hát + Múa', filterGroup: 'hat-mua', note: '' },
-  { stt: 12, cls: '12A7', title: 'Mashup Gặp Nhau Giữa Rừng Mơ + Chiếc Khăn Piêu', type: 'Múa + Nhảy', filterGroup: 'nhay', note: '' },
-  { stt: 13, cls: '10B1', title: 'Mashup Kiếp Sau Vẫn Là Người Việt Nam + Trống Cơm', type: 'Múa', filterGroup: 'mua', note: '' },
-  { stt: 14, cls: '12C3', title: 'Múa Vượt Sóng', type: 'Múa', filterGroup: 'mua', note: '' },
-  { stt: 15, cls: '10C2', title: 'Mashup Bám Biển Quê Hương + Bài Ca Tôm Cá', type: 'Múa', filterGroup: 'mua', note: '' },
-  { stt: 16, cls: '11B4', title: 'Hò Vươn Mình', type: 'Nhảy', filterGroup: 'nhay', note: '' },
-  { stt: 17, cls: '10C5', title: 'Gieo Quẻ', type: 'Nhảy', filterGroup: 'nhay', note: '' },
-  { stt: 18, cls: '11B3', title: 'Thanh Niên Việt Nam Tiến Bước', type: 'Múa', filterGroup: 'mua', note: '' },
-  { stt: 19, cls: '11A5', title: 'Thênh Thang Đường Mới', type: 'Múa', filterGroup: 'mua', note: '' },
-  { stt: 20, cls: 'PBC Dance', title: 'Nhảy hiện đại', type: 'Nhảy', filterGroup: 'nhay', note: '' }
 ];
 
 /**
@@ -516,7 +495,7 @@ window.RULES_RUBRIC = [
         heading: '4. Trò chơi lớn (2h00\' – 6h30\' sáng 29/01)',
         bullets: [
           'Mỗi lớp cử 03 học sinh theo đúng biên chế 08 đội',
-          'Điểm Trò chơi lớn, Ẩm thực và Văn nghệ được tính hệ số 2 khi xét giải toàn đoàn'
+          'Điểm Trò chơi lớn và Ẩm thực được tính hệ số 2 khi xét giải toàn đoàn (tham chiếu)'
         ]
       }
     ]
@@ -528,7 +507,7 @@ window.RULES_RUBRIC = [
  */
 window.DRESS_CODE = [
   { activity: 'Khai mạc, chấm trang trí, triển lãm Sắc Xuân, gian hàng khéo tay', attire: 'Áo Đoàn, quần tây đồng phục' },
-  { activity: 'Đêm nhạc EDM, công diễn văn nghệ, lửa trại', attire: 'Áo lớp' },
+  { activity: 'Đêm nhạc EDM, lửa trại', attire: 'Áo lớp' },
   { activity: 'Tên lửa nước, Trò chơi lớn, Team Building', attire: 'Đồng phục thể dục trường (không mặc quần lửng, quần đùi)' },
   { activity: 'Các hoạt động còn lại', attire: 'Tự do nhưng lịch sự, kín đáo (nữ không mặc váy)' }
 ];

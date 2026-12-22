@@ -11,8 +11,10 @@
   const state = {
     activeTab: 'lich-trinh',
     scheduleSession: 'all',
-    perfGenre: 'all',
-    perfQuery: '',
+    videos: [],
+    videoQuery: '',
+    videoLoaded: false,
+    videoLoading: false,
     mapFilter: 'all',
     mapQuery: '',
     mapScale: 1,
@@ -177,6 +179,9 @@
       nextPanel.hidden = false;
       nextPanel.classList.add('is-active', 'is-entering');
       setTimeout(() => nextPanel.classList.remove('is-entering'), 300);
+      if (tabId === 'video' && !state.videoLoaded && !state.videoLoading) {
+        fetchVideos(false);
+      }
     }, 100);
   }
 
@@ -239,63 +244,251 @@
     });
   }
 
-  /* ---------------- TAB 2: VĂN NGHỆ ---------------- */
-  function renderPerformances() {
-    const host = $('#perfList');
-    const q = norm(state.perfQuery);
+  /* ---------------- TAB 2: VIDEO HỘI TRẠI (DPLAY LIVE API) ---------------- */
+  function resolveThumbUrl(raw) {
+    const t = String(raw || '').trim();
+    if (!t) return '';
+    if (/^https?:\/\//i.test(t)) return t;
+    const origin = (window.CAMP_CONFIG.videoApi && window.CAMP_CONFIG.videoApi.origin) || 'https://dplay.ttkt.gt.tc';
+    return t.startsWith('/') ? `${origin}${t}` : `${origin}/${t}`;
+  }
 
-    const list = window.PERFORMANCES_DATA.filter((p) => {
-      const matchGenre = state.perfGenre === 'all' || p.filterGroup === state.perfGenre;
-      const matchQuery = !q || norm(`${p.cls} ${p.title} ${p.type} ${p.note}`).includes(q);
-      return matchGenre && matchQuery;
-    });
+  function resolveEmbedUrl(videoId) {
+    const base = (window.CAMP_CONFIG.videoApi && window.CAMP_CONFIG.videoApi.embedBase) || 'https://dplay.ttkt.gt.tc/#/embed/';
+    return `${base}${encodeURIComponent(String(videoId || '').trim())}`;
+  }
 
-    if (!list.length) {
-      host.innerHTML = `<div class="empty-state">Không tìm thấy tiết mục phù hợp với “${escHtml(state.perfQuery)}”.</div>`;
-      return;
-    }
-
-    host.innerHTML = list
+  function renderVideoSkeletons(count = 2) {
+    const host = $('#videoList');
+    host.innerHTML = Array.from({ length: count })
       .map(
-        (p) => `
-      <article class="perf-card">
-        <div class="perf-stt">${p.stt}</div>
-        <div>
-          <div class="perf-meta">
-            <span class="perf-class">${escHtml(p.cls)}</span>
-            <span class="perf-type">${escHtml(p.type)}</span>
-            ${p.note ? `<span class="perf-note">(${escHtml(p.note)})</span>` : ''}
+        () => `
+        <div class="video-skeleton" aria-hidden="true">
+          <div class="sk-thumb"></div>
+          <div class="sk-body">
+            <div class="sk-line w-70"></div>
+            <div class="sk-line w-45"></div>
           </div>
-          <h3 class="perf-title">${escHtml(p.title)}</h3>
-        </div>
-      </article>`
+        </div>`
       )
       .join('');
   }
 
-  function initPerformances() {
-    const input = $('#perfSearch');
-    const clearBtn = $('#perfClear');
+  async function fetchVideos(manual = false) {
+    const api = window.CAMP_CONFIG.videoApi;
+    if (!api || !api.categoryUrl) return;
+    if (state.videoLoading) return;
+
+    const btn = $('#videoRefreshBtn');
+    state.videoLoading = true;
+    btn.classList.add('is-loading');
+    btn.disabled = true;
+
+    if (!state.videoLoaded || manual) {
+      renderVideoSkeletons(2);
+    }
+
+    try {
+      // KHÔNG cache API — luôn tải mới nhất từ server
+      const res = await fetch(api.categoryUrl, {
+        method: 'GET',
+        cache: 'no-store'
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const items = Array.isArray(data) ? data : (Array.isArray(data?.videos) ? data.videos : []);
+      state.videos = items.filter((v) => v && v.id && v.isPublic !== false);
+      state.videoLoaded = true;
+      renderVideos();
+      if (manual) showToast(`Đã cập nhật ${state.videos.length} video mới nhất`);
+    } catch (err) {
+      const host = $('#videoList');
+      host.innerHTML = `
+        <div class="video-error">
+          <p>Không thể tải danh sách video từ máy chủ. Vui lòng kiểm tra kết nối mạng và thử lại.</p>
+          <button type="button" class="btn btn-primary" id="videoRetryBtn">Thử lại</button>
+        </div>`;
+      const retry = $('#videoRetryBtn');
+      if (retry) retry.addEventListener('click', () => fetchVideos(true));
+    } finally {
+      state.videoLoading = false;
+      btn.classList.remove('is-loading');
+      btn.disabled = false;
+    }
+  }
+
+  function renderVideos() {
+    const host = $('#videoList');
+    const q = norm(state.videoQuery);
+
+    const list = state.videos.filter((v) => {
+      if (!q) return true;
+      return norm(`${v.title || ''} ${v.description || ''} ${v.uploadedAt || ''}`).includes(q);
+    });
+
+    if (!list.length) {
+      host.innerHTML = state.videoQuery
+        ? `<div class="empty-state">Không tìm thấy video phù hợp với “${escHtml(state.videoQuery)}”.</div>`
+        : `<div class="empty-state">Chưa có video nào trong danh sách phát.</div>`;
+      return;
+    }
+
+    host.innerHTML = list
+      .map((v) => {
+        const thumb = resolveThumbUrl(v.thumbnail);
+        const views = v.views != null ? `${v.views} lượt xem` : '';
+        const date = v.uploadedAt ? escHtml(v.uploadedAt) : '';
+        const quality = v.original_quality ? escHtml(v.original_quality) : '';
+        const duration = v.duration ? escHtml(v.duration) : '';
+        const desc = String(v.description || '').trim();
+
+        return `
+        <button type="button" class="video-card" data-video-id="${escHtml(v.id)}">
+          <div class="video-thumb-wrap">
+            ${thumb ? `<img class="video-thumb" src="${escHtml(thumb)}" alt="${escHtml(v.title || 'Video Hội trại Xuân 2027')}" loading="lazy" decoding="async" />` : ''}
+            ${quality ? `<span class="video-quality">${quality}</span>` : ''}
+            ${duration ? `<span class="video-duration">${duration}</span>` : ''}
+            <div class="video-play-overlay" aria-hidden="true">
+              <span class="video-play-btn">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="7 4 20 12 7 20 7 4" />
+                </svg>
+              </span>
+            </div>
+          </div>
+          <div class="video-info">
+            <h3 class="video-title">${escHtml(v.title || 'Video không có tiêu đề')}</h3>
+            <div class="video-meta">
+              ${date ? `<span>${date}</span>` : ''}
+              ${date && views ? '<span class="meta-sep"></span>' : ''}
+              ${views ? `<span>${escHtml(views)}</span>` : ''}
+            </div>
+            ${desc ? `<p class="video-desc">${escHtml(desc)}</p>` : ''}
+          </div>
+        </button>`;
+      })
+      .join('');
+
+    $$('#videoList .video-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        const id = card.getAttribute('data-video-id');
+        const video = state.videos.find((x) => String(x.id) === String(id));
+        if (video) openVideoModal(video);
+      });
+    });
+  }
+
+  let videoCloseTimer = null;
+  let videoLoadTimer = null;
+
+  function openVideoModal(video) {
+    const backdrop = $('#videoBackdrop');
+    const modal = $('#videoModal');
+    const titleEl = $('#videoModalTitle');
+    const frameWrap = $('#videoFrameWrap');
+    const metaEl = $('#videoModalMeta');
+
+    clearTimeout(videoCloseTimer);
+    clearTimeout(videoLoadTimer);
+    titleEl.textContent = video.title || 'Video Hội trại Xuân 2027';
+
+    const bits = [];
+    if (video.uploadedAt) bits.push(`Ngày đăng: ${escHtml(video.uploadedAt)}`);
+    if (video.views != null) bits.push(`${escHtml(video.views)} lượt xem`);
+    if (video.original_quality) bits.push(escHtml(video.original_quality));
+    const desc = String(video.description || '').trim();
+
+    metaEl.innerHTML = `
+      ${bits.length ? `<div class="video-modal-meta">${bits.map((b) => `<span>${b}</span>`).join(' · ')}</div>` : ''}
+      ${desc ? `<p class="video-modal-desc">${escHtml(desc)}</p>` : ''}
+    `;
+
+    // Hiện modal TRƯỚC để khung 16:9 có kích thước thật rồi mới nạp iframe
+    // (tránh player Video.js bên trong DPlay bị khởi tạo ở 0x0 / thu nhỏ góc trái)
+    frameWrap.innerHTML = '';
+    backdrop.hidden = false;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+
+    requestAnimationFrame(() => {
+      backdrop.classList.add('is-open');
+      modal.classList.add('is-open');
+    });
+
+    const embedUrl = resolveEmbedUrl(video.id);
+    videoLoadTimer = setTimeout(() => {
+      const iframe = document.createElement('iframe');
+      iframe.id = 'videoEmbedFrame';
+      iframe.title = video.title || 'Trình phát video Hội trại Xuân 2027';
+      iframe.width = '100%';
+      iframe.height = '100%';
+      iframe.setAttribute('frameborder', '0');
+      iframe.setAttribute('allow', 'autoplay; fullscreen; picture-in-picture; encrypted-media');
+      iframe.setAttribute('allowfullscreen', '');
+      iframe.style.width = '100%';
+      iframe.style.height = '100%';
+      iframe.style.border = '0';
+      iframe.src = embedUrl;
+      frameWrap.appendChild(iframe);
+    }, 80);
+  }
+
+  function closeVideoModal() {
+    const backdrop = $('#videoBackdrop');
+    const modal = $('#videoModal');
+    const frameWrap = $('#videoFrameWrap');
+    if (modal.hidden) return;
+
+    clearTimeout(videoLoadTimer);
+    backdrop.classList.remove('is-open');
+    modal.classList.remove('is-open');
+    document.body.style.overflow = '';
+
+    videoCloseTimer = setTimeout(() => {
+      frameWrap.innerHTML = '';
+      backdrop.hidden = true;
+      modal.hidden = true;
+    }, 340);
+  }
+
+  function initVideos() {
+    const input = $('#videoSearch');
+    const clearBtn = $('#videoClear');
+    const refreshBtn = $('#videoRefreshBtn');
 
     input.addEventListener('input', () => {
-      state.perfQuery = input.value;
+      state.videoQuery = input.value;
       clearBtn.hidden = !input.value;
-      renderPerformances();
+      renderVideos();
     });
     clearBtn.addEventListener('click', () => {
       input.value = '';
-      state.perfQuery = '';
+      state.videoQuery = '';
       clearBtn.hidden = true;
-      renderPerformances();
+      renderVideos();
       input.focus();
     });
+    refreshBtn.addEventListener('click', () => fetchVideos(true));
 
-    $$('#perfFilters .filter-chip').forEach((chip) => {
-      chip.addEventListener('click', () => {
-        state.perfGenre = chip.dataset.genre;
-        $$('#perfFilters .filter-chip').forEach((c) => c.classList.toggle('is-active', c === chip));
-        renderPerformances();
-      });
+    $('#videoCloseBtn').addEventListener('click', closeVideoModal);
+    $('#videoBackdrop').addEventListener('click', closeVideoModal);
+    $('#videoModal').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closeVideoModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !$('#videoModal').hidden) closeVideoModal();
+    });
+
+    // Tải ngầm danh sách video để khi mở tab Video hiển thị tức thì
+    fetchVideos(false);
+  }
+
+  /* ---------------- SERVICE WORKER (CHỈ CACHE CSS & ẢNH/THUMB) ---------------- */
+  function registerServiceWorker() {
+    if (!('serviceWorker' in navigator)) return;
+    if (!window.location.protocol.startsWith('http')) return;
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => {
+      // ignore registration errors on unsupported hosts
     });
   }
 
@@ -858,8 +1051,7 @@
     renderSchedule();
     initScheduleFilters();
 
-    renderPerformances();
-    initPerformances();
+    initVideos();
 
     initMapControls();
 
@@ -879,6 +1071,8 @@
     });
     renderCampRules();
     initNoticeActions();
+
+    registerServiceWorker();
   }
 
   if (document.readyState === 'loading') {
