@@ -529,7 +529,7 @@
     if (!host || !Array.isArray(window.ATTACHED_DOCS)) return;
     host.innerHTML = window.ATTACHED_DOCS.map(
       (doc) => `
-      <a class="doc-item" href="${escHtml(doc.url)}" target="_blank" rel="noopener noreferrer" download="${escHtml(doc.fileName || '')}">
+      <a class="doc-item" href="${escHtml(doc.url)}" target="_blank" rel="noopener noreferrer">
         <span class="doc-icon" aria-hidden="true">PDF</span>
         <div class="doc-info">
           <p class="doc-title">${escHtml(doc.title)}</p>

@@ -35,7 +35,6 @@ window.CAMP_CONFIG = {
   },
   hotlines: [
     { name: 'Thầy Nguyễn Thanh Xuân', role: 'Bí thư Đoàn trường · Đường dây nóng', phone: '0356155276' },
-    { name: 'Thầy Phan Bá Linh', role: 'Phó Bí thư Đoàn trường', phone: '0362123721' },
     { name: 'Cô Trần Thị Bích Dung', role: 'Phó Bí thư Đoàn trường', phone: '0918260349' }
   ]
 };
@@ -45,20 +44,26 @@ window.CAMP_CONFIG = {
  */
 window.ATTACHED_DOCS = [
   {
+    title: 'Nội quy Hội trại Xuân 2027',
+    meta: '',
+    url: 'assets/docs/noi-quy-hoi-trai-xuan-2027.pdf',
+    fileName: 'Noi-quy-Hoi-trai-Xuan-2027.pdf'
+  },
+  {
     title: 'Sơ đồ Hội trại Xuân 2027',
-    meta: 'PDF · Bố trí 10 cụm lớp (68 lớp)',
+    meta: '',
     url: 'assets/docs/so-do-hoi-trai-xuan-2027.pdf',
     fileName: 'So-do-Hoi-trai-Xuan-2027.pdf'
   },
   {
     title: 'Đơn tham gia Hội trại Xuân 2027',
-    meta: 'PDF · Mẫu đơn dành cho học sinh tham gia',
+    meta: '',
     url: 'assets/docs/don-tham-gia-hoi-trai-xuan-2027.pdf',
     fileName: 'Don-tham-gia-Hoi-trai-Xuan-2027.pdf'
   },
   {
     title: 'Đơn xin phép không tham gia Hội trại Xuân 2027',
-    meta: 'PDF · Mẫu đơn xin phép nghỉ tham gia',
+    meta: '',
     url: 'assets/docs/don-khong-tham-gia-hoi-trai-xuan-2027.pdf',
     fileName: 'Don-khong-tham-gia-Hoi-trai-Xuan-2027.pdf'
   }
@@ -384,7 +389,7 @@ window.RULES_RUBRIC = [
         ]
       },
       {
-        heading: 'Đơn vị chấm điểm (tham chiếu 2026)',
+        heading: 'Đơn vị chấm điểm',
         bullets: [
           'Khối 10: Tổ Ngoại Ngữ — Tổ trưởng Phạm Thị Kim Phượng',
           'Khối 11: Tổ Ngữ văn — Tổ trưởng Phan Thị Ngọc Linh',
@@ -400,18 +405,10 @@ window.RULES_RUBRIC = [
     summary: 'Thi gói & trang trí bánh tét chiều 28/01, nấu bánh tét qua đêm theo tiểu trại.',
     sections: [
       {
-        heading: 'Thi gói & nấu bánh tét (Lịch trình 2027)',
+        heading: 'Thi gói & nấu bánh tét',
         bullets: [
           "14h00' – 16h00' ngày 28/01: Thi gói và trang trí bánh tét theo cụm lớp",
           "20h00' đến sáng: Nấu bánh tét theo các tiểu trại"
-        ]
-      },
-      {
-        heading: 'Gian hàng khéo tay (tham chiếu 2026)',
-        bullets: [
-          'Bắt buộc với 11B, 11C, 10D, 10E; khuyến khích các lớp còn lại',
-          'Trưng bày ít nhất 03 sản phẩm thủ công/đặc trưng địa phương; thuyết trình ≤ 3 phút',
-          'Giá trao đổi, mua bán không quá 50.000đ/sản phẩm'
         ]
       }
     ]
