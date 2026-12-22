@@ -297,7 +297,18 @@
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       const items = Array.isArray(data) ? data : (Array.isArray(data?.videos) ? data.videos : []);
-      state.videos = items.filter((v) => v && v.id && v.isPublic !== false);
+      const parseDate = (s) => {
+        const m = String(s || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+        if (m) return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1])).getTime();
+        const t = Date.parse(s);
+        return Number.isFinite(t) ? t : 0;
+      };
+      // Sắp xếp video mới nhất lên đầu (cùng ngày thì item cuối trong API được coi là mới hơn)
+      state.videos = items
+        .filter((v) => v && v.id && v.isPublic !== false)
+        .map((v, idx) => ({ v, idx, ts: parseDate(v.uploadedAt) }))
+        .sort((a, b) => (b.ts - a.ts) || (b.idx - a.idx))
+        .map((x) => x.v);
       state.videoLoaded = true;
       renderVideos();
       if (manual) showToast(`Đã cập nhật ${state.videos.length} video mới nhất`);
@@ -397,15 +408,32 @@
     if (video.views != null) bits.push(`${escHtml(video.views)} lượt xem`);
     if (video.original_quality) bits.push(escHtml(video.original_quality));
     const desc = String(video.description || '').trim();
+    const isLongDesc = desc.length > 120 || (desc.match(/\n/g) || []).length >= 2;
 
     metaEl.innerHTML = `
       ${bits.length ? `<div class="video-modal-meta">${bits.map((b) => `<span>${b}</span>`).join(' · ')}</div>` : ''}
-      ${desc ? `<p class="video-modal-desc">${escHtml(desc)}</p>` : ''}
+      ${desc ? `<p class="video-modal-desc ${isLongDesc ? 'is-clamped' : ''}" id="videoModalDesc">${escHtml(desc)}</p>` : ''}
+      ${isLongDesc ? '<button type="button" class="desc-toggle-btn" id="descToggleBtn">Xem thêm</button>' : ''}
     `;
 
-    // Hiện modal TRƯỚC để khung 16:9 có kích thước thật rồi mới nạp iframe
+    const toggleBtn = $('#descToggleBtn');
+    const descEl = $('#videoModalDesc');
+    if (toggleBtn && descEl) {
+      toggleBtn.addEventListener('click', () => {
+        const clamped = descEl.classList.toggle('is-clamped');
+        toggleBtn.textContent = clamped ? 'Xem thêm' : 'Thu gọn';
+      });
+    }
+
+    // Hiện modal TRƯỚC kèm loading spinner để khung 16:9 có kích thước thật rồi mới nạp iframe
     // (tránh player Video.js bên trong DPlay bị khởi tạo ở 0x0 / thu nhỏ góc trái)
-    frameWrap.innerHTML = '';
+    frameWrap.innerHTML = `
+      <div class="video-loader" id="videoLoader" aria-label="Đang tải video">
+        <span class="video-spinner" aria-hidden="true"></span>
+        <span>Đang tải video…</span>
+      </div>
+    `;
+    const loader = $('#videoLoader', frameWrap);
     backdrop.hidden = false;
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
@@ -428,6 +456,9 @@
       iframe.style.width = '100%';
       iframe.style.height = '100%';
       iframe.style.border = '0';
+      iframe.addEventListener('load', () => {
+        if (loader) loader.classList.add('is-hidden');
+      });
       iframe.src = embedUrl;
       frameWrap.appendChild(iframe);
     }, 80);
