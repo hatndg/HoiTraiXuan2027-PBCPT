@@ -806,7 +806,7 @@
         <dt>Vị trí trên sân</dt><dd>${escHtml(z.side)}</dd>
         <dt>Lượt xe buýt (TC)</dt><dd>${bus ? `Đi ${escHtml(bus.depart)} · Về ${escHtml(bus.returnTime)}` : 'Đang cập nhật'}</dd>
       </dl>
-      <a class="btn btn-outline" style="width:100%;" href="assets/docs/so-do-hoi-trai-xuan-2027.pdf" target="_blank" rel="noopener noreferrer">Mở Sơ đồ PDF (zoom nét trên iOS)</a>`
+      <a class="btn btn-outline" style="width:100%;" href="assets/docs/so-do-hoi-trai-xuan-2027.pdf" target="_blank" rel="noopener noreferrer">Mở PDF</a>`
     );
   }
 
